@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Book - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+    <h1 class="display-5 text-danger mb-4">Confirm Delete</h1>
+
+    <p class="lead">
+        Are you sure you want to delete the book:
+        <strong>{{ book.title }}</strong>?
+    </p>
+
+    <form method="post" class="d-inline">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-lg">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'book_list' %}" class="btn btn-secondary btn-lg ms-2">Cancel</a>
+</div>
+{% endblock %}

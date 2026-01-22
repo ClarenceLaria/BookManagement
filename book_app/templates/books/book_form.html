@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ form.instance.pk|yesno:"Update Book,Add Book" }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center mt-5">
+    <div class="card shadow-sm w-75">
+        <div class="card-header bg-primary text-white">
+            <h2 class="mb-0">{{ form.instance.pk|yesno:"Update Book,Add Book" }}</h2>
+        </div>
+        <div class="card-body">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <!-- Title -->
+                <div class="mb-3">
+                    {{ form.title.label_tag }}
+                    {{ form.title }}
+                </div>
+
+                <!-- ISBN -->
+                <div class="mb-3">
+                    {{ form.isbn.label_tag }}
+                    {{ form.isbn }}
+                </div>
+
+                <!-- Published Date -->
+                <div class="mb-3">
+                    {{ form.published_date.label_tag }}
+                    {{ form.published_date }}
+                </div>
+
+                <!-- Category -->
+                <div class="mb-3">
+                    {{ form.category.label_tag }}
+                    {{ form.category }}
+                </div>
+
+                <!-- Publisher -->
+                <div class="mb-3">
+                    {{ form.publisher.label_tag }}
+                    {{ form.publisher }}
+                </div>
+
+                <!-- Authors -->
+                <div class="mb-3">
+                    {{ form.authors.label_tag }}
+                    {{ form.authors }}
+                    <small class="form-text text-muted">Hold Ctrl (Cmd on Mac) to select multiple authors.</small>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    {{ form.price.label_tag }}
+                    {{ form.price }}
+                </div>
+
+                <!-- Quantity -->
+                <div class="mb-3">
+                    {{ form.quantity.label_tag }}
+                    {{ form.quantity }}
+                </div>
+
+                <!-- Buttons -->
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a href="{% url 'book_list' %}" class="btn btn-secondary">Cancel</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

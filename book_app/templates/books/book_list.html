@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Books - Book Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Books</h1>
+    <a href="{% url 'book_create' %}" class="btn btn-primary">Add Book</a>
+</div>
+
+{% if books %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Quantity</th>
+                <th>Category</th>
+                <th>Publisher</th>
+                <th>Authors</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book.title }}</td>
+                <td>{{ book.quantity }}</td>
+                <td>{{ book.category.name }}</td>
+                <td>{{ book.publisher.name }}</td>
+                <td>
+                    {% for author in book.authors.all %}
+                        {{ author.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+                <td>
+                    <a href="{% url 'book_update' book.id %}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{% url 'book_delete' book.id %}" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+    <p class="text-muted">No books available. Click "Add Book" to create one.</p>
+{% endif %}
+{% endblock %}
