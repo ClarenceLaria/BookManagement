@@ -7,16 +7,11 @@ The system supports CRUD operations for books, authors, categories, publishers, 
 
 ## Features
 
-- Custom User model with roles (Admin, Librarian, Member)
 - Book management (CRUD)
 - Author management (Many-to-Many relationship with books)
 - Publisher and Category classification
-- Book copy tracking (Available, Borrowed, Lost, Damaged)
-- Loan management system
 - Django Admin enhanced with Jazzmin UI
 - RESTful API using Django REST Framework
-- Token Authentication support
-- Secure, role-based access control
 
 ---
 
