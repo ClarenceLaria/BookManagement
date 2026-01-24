@@ -1,7 +1,7 @@
 from enum import verify
 
 from django.contrib import admin
-from .models import Book
+from .models import Book, Author, Publisher, Category
 
 
 def approval(modelAdmin, Request, queryset):
@@ -21,6 +21,9 @@ class BookAdmin (admin.ModelAdmin):
     year.short_description = 'year'
     actions = [approval]
 admin.site.register(Book,BookAdmin)
+admin.site.register(Author)
+admin.site.register(Publisher)
+admin.site.register(Category)
 admin.site.site_header='Book Management'
 admin.site.site_title='Admin Pannel'
 admin.site.index_title='Dashboard for admin'
