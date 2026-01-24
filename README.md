@@ -27,21 +27,21 @@ The system supports CRUD operations for books, authors, categories, publishers, 
 ---
 
 ## Project Structure
-
-  BookManagement/
-  │
-  ├── .venv/
-  ├── manage.py
-  ├── config/ # Project configuration
-  │ ├── settings.py
-  │ ├── urls.py
-  │ └── ...
-  │
-  ├── book_app/ # Book-related models and APIs
-  ├── users/ # Custom user model
-  ├── loans/ # Loan system
-  └── static/
-
+```bash
+BookManagement/
+│
+├── .venv/
+├── manage.py
+├── BookManagement/ # Project configuration
+│ ├── settings.py
+│ ├── urls.py
+│ └── ...
+│
+├── requirements.txt
+├── db.sqlite3
+├── book_app/ # Book-related models and APIs
+└── static/
+```
 
 ---
 
@@ -117,9 +117,9 @@ API Root:
 - Publisher
 
 ### Relationships:
-Book ↔ Author (Many-to-Many)
-Book → Publisher (ForeignKey)
-Book → Category (ForeignKey)
+- Book ↔ Author (Many-to-Many)
+- Book → Publisher (ForeignKey)
+- Book → Category (ForeignKey)
 
 ## Collaborators / Contributors
 
